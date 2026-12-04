@@ -28,9 +28,7 @@ window.NIKKI_CLOUDFLARE_APPS = {
   // Downtown Eats: Cloudflare Pages project "downtown-eats-cloudflare" (repo nikkimasani-downtown-eats-cloudflare-) is not live yet;
   // its card keeps the Vercel URL until it passes verification. Then add:
   // downtowneats: { name: "Downtown Eats", project: "downtown-eats-cloudflare", type: "pages-functions", plannedUrl: "https://downtown-eats-cloudflare.pages.dev", url: "https://downtown-eats-cloudflare.pages.dev", verified: true },
-  // Plugged In: Cloudflare Pages project "plugged-in-cloudflare" (repo plugged-in-cloudflare) is not live yet;
-  // its card keeps the Vercel URL until it passes verification. Then add:
-  // pluggedin: { name: "Plugged In", project: "plugged-in-cloudflare", type: "pages-functions", plannedUrl: "https://plugged-in-cloudflare.pages.dev", url: "https://plugged-in-cloudflare.pages.dev", verified: true },
+  pluggedin: { name: "Plugged In", project: "plugged-in-cloudflare", type: "pages-functions", plannedUrl: "https://plugged-in-cloudflare.pages.dev", url: "https://plugged-in-cloudflare.pages.dev", verified: true },
   // AgVisualizer is not deployed on Cloudflare Pages yet; its card keeps the Vercel URL in index.html (its relay is a separate Cloudflare Worker).
 };
 
