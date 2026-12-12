@@ -6,7 +6,7 @@ const out = join(root, 'cloudflare-dist');
 const excluded = new Set([
   '.git', '.github', '.gitignore', '.vercel', '.vercelignore',
   'api', 'functions', 'scripts', 'cloudflare-dist',
-  '_worker.js', 'wrangler.jsonc', 'vercel.json', 'package-lock.json', 'node_modules',
+  'wrangler.jsonc', 'vercel.json', 'package-lock.json', 'node_modules',
 ]);
 
 await rm(out, { recursive: true, force: true });
@@ -25,4 +25,6 @@ if (!html.includes(cloudflareScript)) {
   await writeFile(indexPath, html, 'utf8');
 }
 
+// _worker.js is copied with the other root files: Cloudflare Pages runs it for every
+// request, and it serves The Book Nook at /reader/ and Recapp at /recapp/.
 console.log('Cloudflare Toolbox bundle created in cloudflare-dist with Cloudflare app URL registry');
