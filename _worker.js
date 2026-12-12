@@ -25,6 +25,8 @@ export default {
     }
     if (url.pathname.startsWith("/recapp/")) {
       const target = new URL(url.pathname.slice("/recapp".length) + url.search, RECAPP_ORIGIN);
+      // A path like /recapp//other.site/ would resolve to another site; never proxy that.
+      if (target.origin !== RECAPP_ORIGIN) return new Response("Bad request", { status: 400 });
       const upstream = await fetch(target, {
         method: request.method === "HEAD" ? "HEAD" : "GET",
         headers: { accept: request.headers.get("accept") || "*/*", "accept-encoding": request.headers.get("accept-encoding") || "" },
@@ -53,7 +55,11 @@ export default {
         if (value) headers.set(name, value);
       }
       const hasBody = !["GET", "HEAD"].includes(request.method);
-      const upstream = await fetch(new URL(path + url.search, upstreamOrigin), {
+      const target = new URL(path + url.search, upstreamOrigin);
+      // A path like /reader//other.site/ would resolve to another site. Never send
+      // this site's cookies or sign-in headers anywhere but The Book Nook.
+      if (target.origin !== upstreamOrigin) return new Response("Bad request", { status: 400 });
+      const upstream = await fetch(target, {
         method: request.method,
         headers,
         body: hasBody ? request.body : undefined,
