@@ -4,7 +4,7 @@ import { join } from 'node:path';
 const root = process.cwd();
 const out = join(root, 'cloudflare-dist');
 const excluded = new Set([
-  '.git', '.github', '.gitignore', '.vercel', '.vercelignore',
+  '.wrangler', '.git', '.github', '.gitignore', '.vercel', '.vercelignore',
   'api', 'functions', 'scripts', 'cloudflare-dist',
   '_worker.js', 'wrangler.jsonc', 'vercel.json', 'package-lock.json', 'node_modules',
 ]);
@@ -19,7 +19,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
 
 const indexPath = join(out, 'index.html');
 let html = await readFile(indexPath, 'utf8');
-const cloudflareScript = '<script src="/cloudflare-apps.js?v=20261215-recapp-same-address"></script>';
+const cloudflareScript = '<script src="/cloudflare-apps.js?v=20261225-catalog"></script>';
 if (!html.includes(cloudflareScript)) {
   html = html.replace('</body>', `${cloudflareScript}\n</body>`);
   await writeFile(indexPath, html, 'utf8');
