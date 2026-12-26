@@ -1,9 +1,9 @@
 // Serves Pipkin at /pipkin/ on the toolbox's own address. Safari wipes saved
 // data for apps framed from another site when the app closes, so Pipkin has
 // to run from here to keep lesson progress.
-// It reads from the Vercel copy until pipkin-cloudflare is live; then change DEFAULT_ORIGIN.
+// The files come from the pipkin-cloudflare Worker.
 
-const DEFAULT_ORIGIN = "https://pipkin-gray.vercel.app";
+const DEFAULT_ORIGIN = "https://pipkin-cloudflare.nikkimasani.workers.dev";
 
 export async function onRequest({ request, env }) {
   const origin = env.PIPKIN_ORIGIN || DEFAULT_ORIGIN;
