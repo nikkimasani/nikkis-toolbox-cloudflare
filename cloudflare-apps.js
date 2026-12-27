@@ -28,9 +28,7 @@ window.NIKKI_CLOUDFLARE_APPS = {
   // Recapp runs from this toolbox's own address (/recapp/, see functions/recapp) so Safari keeps its meetings.
   meetingnotes: { name: "Recapp", project: "meeting-notes-cloudflare", type: "pages", plannedUrl: "/recapp/", url: "/recapp/", verified: true },
   // Stream Vault is not deployed on Cloudflare yet; its card keeps the Vercel URL in index.html.
-  // Downtown Eats: Cloudflare Pages project "downtown-eats-cloudflare" (repo nikkimasani-downtown-eats-cloudflare-) is not live yet;
-  // its card keeps the Vercel URL until it passes verification. Then add:
-  // downtowneats: { name: "Downtown Eats", project: "downtown-eats-cloudflare", type: "pages-functions", plannedUrl: "https://downtown-eats-cloudflare.pages.dev", url: "https://downtown-eats-cloudflare.pages.dev", verified: true },
+  downtowneats: { name: "Inner Loop Eats", project: "nikkimasani-downtown-eats-cloudflare", type: "pages-functions", plannedUrl: "https://nikkimasani-downtown-eats-cloudflare.pages.dev", url: "https://nikkimasani-downtown-eats-cloudflare.pages.dev", verified: true },
   pluggedin: { name: "Plugged In", project: "plugged-in-cloudflare", type: "pages-functions", plannedUrl: "https://plugged-in-cloudflare.pages.dev", url: "https://plugged-in-cloudflare.pages.dev", verified: true },
   // AgVisualizer is not deployed on Cloudflare Pages yet; its card keeps the Vercel URL in index.html (its relay is a separate Cloudflare Worker).
 };
