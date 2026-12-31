@@ -8,6 +8,7 @@
 window.NIKKI_CLOUDFLARE_APPS = {
   tradelab: { name: "Nikki's TradeLab", project: "tradelab-cloudflare", type: "pages", plannedUrl: "https://tradelab-cloudflare.pages.dev", url: "https://tradelab-cloudflare.pages.dev", verified: true },
   // The Book Nook runs from this address too (/reader/, see functions/reader), so Google sign-in works in its tab.
+  afterglow: { name: "Afterglow", project: "nikkis-toolbox-cloudflare", type: "pages", url: "/afterglow/", verified: true },
   littlehours: { name: "Little Hours", project: "nikkis-toolbox-cloudflare", type: "pages", url: "/little-hours/", verified: true },
   readingroom: { name: "Reading Room", project: "nikkis-toolbox-cloudflare", type: "pages", url: "/reading-room/", verified: true },
   booknook: { name: "The Book Nook", project: "reader-hub-cloudflare", type: "pages+r2", plannedUrl: "https://reader-hub-cloudflare.pages.dev", url: "/reader/", verified: true },
