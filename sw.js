@@ -1,4 +1,4 @@
-const CACHE='toolbox-portfolio-v37-fde';
+const CACHE='toolbox-portfolio-v38-subagents';
 const marks=[
   '/little-hours/logo.svg',
   '/reading-room/favicon.svg',
@@ -34,6 +34,7 @@ const marks=[
   "/marks/statvault.svg",
   "/marks/stovecard.svg",
   "/marks/streamvault.svg",
+  "/marks/subagents.svg",
   "/marks/tapstudio.png",
   "/marks/tradelab.svg",
   "/marks/vibecoach.svg",
