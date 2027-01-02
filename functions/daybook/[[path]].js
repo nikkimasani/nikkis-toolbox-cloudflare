@@ -11,14 +11,15 @@ export async function onRequest({ request, env }) {
   if (url.pathname === "/daybook") return Response.redirect(`${url.origin}/daybook/${url.search}`, 301);
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
 
-  const target = new URL(url.pathname.slice("/daybook".length) + url.search, origin);
+  // Set the path on a fixed address. Joining them as text would let "//other.site/page" pick the site.
+  const at = base => { const to = new URL(base); to.pathname = url.pathname.slice("/daybook".length) || "/"; to.search = url.search; return to; };
   const init = {
     method: request.method,
     headers: { accept: request.headers.get("accept") || "*/*" },
     redirect: "manual",
   };
-  let upstream = await fetch(target, init).catch(() => null);
-  if (!upstream || upstream.status >= 400) upstream = await fetch(new URL(target.pathname + target.search, BACKUP_ORIGIN), init);
+  let upstream = await fetch(at(origin), init).catch(() => null);
+  if (!upstream || upstream.status >= 400) upstream = await fetch(at(BACKUP_ORIGIN), init);
   const headers = new Headers(upstream.headers);
   const location = headers.get("location");
   if (location) {
