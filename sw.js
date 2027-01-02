@@ -1,4 +1,4 @@
-const CACHE='toolbox-portfolio-v38-subagents';
+const CACHE='toolbox-portfolio-v39-nikkipedia';
 const marks=[
   '/little-hours/logo.svg',
   '/reading-room/favicon.svg',
@@ -20,6 +20,7 @@ const marks=[
   "/marks/makeitpretty.svg",
   "/marks/meetingnotes.svg",
   "/marks/nikkiscloset.svg",
+  "/marks/nikkipedia.svg",
   "/marks/ocode.svg",
   "/marks/opendesign.svg",
   "/marks/penecho.png",

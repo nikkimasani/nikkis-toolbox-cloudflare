@@ -283,6 +283,7 @@ body.all-open .see-all,body.launcher .see-all{display:none}
 .card.casa{--accent:#8f5631}.card.casa .card-glyph{padding:0;overflow:hidden;background:#d2ad78}.card.casa .card-glyph img{display:block;width:100%;height:100%}
 .card.fde{--accent:#2350d8}.card.fde .card-glyph{padding:0;overflow:hidden;background:#13233f}.card.fde .card-glyph img{display:block;width:100%;height:100%}
 .card.subagents{--accent:#23713f}.card.subagents .card-glyph{padding:0;overflow:hidden;background:#17352a}.card.subagents .card-glyph img{display:block;width:100%;height:100%}
+.card.nikkipedia{--accent:#8a1c5c}.card.nikkipedia .card-glyph{padding:0;overflow:hidden;background:#3b1535}.card.nikkipedia .card-glyph img{display:block;width:100%;height:100%}
 .card.pocketbook{--accent:#36e29b}.card.pocketbook .card-glyph{padding:0;overflow:hidden;background:#36e29b}.card.pocketbook .card-glyph img{display:block;width:100%;height:100%}
 .card.vibecoach{--accent:#1d5a4c}.card.vibecoach .card-glyph{padding:0;overflow:hidden;background:#1d5a4c}.card.vibecoach .card-glyph img{display:block;width:100%;height:100%}
 .card.workbench{--accent:#145A4A}.card.workbench .card-glyph{padding:0;overflow:hidden;background:#145A4A}.card.workbench .card-glyph img{display:block;width:100%;height:100%}
@@ -397,6 +398,7 @@ body.all-open .see-all,body.launcher .see-all{display:none}
 <a class="card casa" href="/casa/" data-key="" target="_blank" rel="noopener"><div class="card-top"><span class="card-num">No. 41</span><span class="card-glyph"><img src="/marks/casa.svg" alt="" width="46" height="46"></span></div><div class="card-body"><div class="card-name">Casa</div><p class="card-desc">Look after your home and your year: plans in plain words, room resets, small habits and a flower that opens as life does.</p><span class="card-cta">Open Casa <span class="arrow">→</span></span></div></a>
 <a class="card fde" href="/fde/" data-key="" target="_blank" rel="noopener"><div class="card-top"><span class="card-num">No. 42</span><span class="card-glyph"><img src="/marks/fde.svg" alt="" width="46" height="46"></span></div><div class="card-body"><div class="card-name">FDE Training</div><p class="card-desc">Work through a 24-week plan to become a Forward Deployed Engineer, with Python lessons, guided projects and progress tracking.</p><span class="card-cta">Open FDE Training <span class="arrow">→</span></span></div></a>
 <a class="card subagents" href="/agents/" data-key="" target="_blank" rel="noopener"><div class="card-top"><span class="card-num">No. 43</span><span class="card-glyph"><img src="/marks/subagents.svg" alt="" width="46" height="46"></span></div><div class="card-body"><div class="card-name">Sub-agent Tree</div><p class="card-desc">Watch your Claude Code sub-agents from any device, see which ones really finished, and send one back to work when its tests still fail.</p><span class="card-cta">Open Sub-agent Tree <span class="arrow">→</span></span></div></a>
+<a class="card nikkipedia" href="/nikkipedia/" data-key="" target="_blank" rel="noopener"><div class="card-top"><span class="card-num">No. 44</span><span class="card-glyph"><img src="/marks/nikkipedia.svg" alt="" width="46" height="46"></span></div><div class="card-body"><div class="card-name">Nikkipedia</div><p class="card-desc">A private encyclopedia of your life, written from your mail, calendar, files and chats, with tasks, ready-made replies and answers.</p><span class="card-cta">Open Nikkipedia <span class="arrow">→</span></span></div></a>
 <a class="card studio" href="/studio/" style="--accent:#304653" data-key="" target="_blank" rel="noopener"><div class="card-top"><span class="card-num">No. 39</span><span class="card-glyph"><svg viewBox="0 0 32 32" width="38" height="38" fill="none" stroke="#304653" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/><rect x="18" y="18" width="9" height="9" rx="2"/></svg></span></div><div class="card-body"><div class="card-name">Studio</div><p class="card-desc">Seven small tools in one place: notes, a vision board, writing voices, a morning brief, page watching, career follow-ups and a portfolio builder.</p><span class="card-cta">Open Studio <span class="arrow">→</span></span></div></a>
 </main>
   </section>
@@ -423,6 +425,7 @@ afterglow:{cat:'Everyday'}, littlehours:{cat:'Everyday'},
 casa:{cat:'Everyday'},
 fde:{cat:'Learning'},
 subagents:{cat:'AI'},
+nikkipedia:{cat:'Everyday',private:true},
 studio:{cat:"Everyday",private:true},
   pmcopilot:{cat:'Work & PM'}, projectmanager:{cat:'Work & PM'}, meetingnotes:{cat:'Work & PM'},
   careerarsenal:{cat:'Work & PM'}, makeitpretty:{cat:'Work & PM', credit:'Customized from open source by TheCodeGalaxy (MIT)'}, focusnook:{cat:'Work & PM'},
@@ -533,6 +536,7 @@ const aliases={
   bodycompass:'fitness gym',pocketbook:'money finance',tradelab:'tradehub',
   subagents:'sub-agent agents claude code tree tests follow up monitor',
   fde:'fde forward deployed engineer training python course lessons projects interview',
+  nikkipedia:'nikkipedia wiki almanac second brain knowledge memory people email gmail calendar tasks ask',
   focusnook:'lofi pomodoro',stovecard:'recipes',tapstudio:'stickers',pipkin:'python coding game',daybook:'planner goodnotes calendar habits journal',casa:'casa home house life 2027 planner habits water sleep room resets upkeep chores budget year petals'
 };
 const normalize=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
