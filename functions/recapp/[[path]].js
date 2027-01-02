@@ -11,8 +11,9 @@ export async function onRequest({ request, env }) {
   if (url.pathname === "/recapp") return Response.redirect(`${url.origin}/recapp/${url.search}`, 301);
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
 
-  const target = new URL(url.pathname.slice("/recapp".length) + url.search, origin);
-  const upstream = await fetch(target, {
+  // Set the path on a fixed address. Joining them as text would let "//other.site/page" pick the site.
+  const at = base => { const to = new URL(base); to.pathname = url.pathname.slice("/recapp".length) || "/"; to.search = url.search; return to; };
+  const upstream = await fetch(at(origin), {
     method: request.method,
     headers: { accept: request.headers.get("accept") || "*/*" },
     redirect: "manual",

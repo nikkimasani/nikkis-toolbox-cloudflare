@@ -19,7 +19,9 @@ export default {
       return Response.redirect(url.origin + "/recapp/" + url.search, 301);
     }
     if (url.pathname.startsWith("/recapp/")) {
-      const target = new URL(url.pathname.slice("/recapp".length) + url.search, RECAPP_ORIGIN);
+      const target = new URL(RECAPP_ORIGIN); // set the path, never join it: "//other.site" would pick the site
+      target.pathname = url.pathname.slice("/recapp".length) || "/";
+      target.search = url.search;
       const upstream = await fetch(target, {
         method: request.method === "HEAD" ? "HEAD" : "GET",
         headers: { accept: request.headers.get("accept") || "*/*", "accept-encoding": request.headers.get("accept-encoding") || "" },
